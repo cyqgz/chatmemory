@@ -28,7 +28,6 @@ Spring Boot 4 / Spring AI playground for **chat session memory**: persisting con
 - **Session IDs are per-request**: each controller builds its own `ChatClient` with `.defaultAdvisors(...)`, then attaches the conversation with `.advisors(SessionAdvisors.session(sessionId))` on every prompt. Don't move session state into a field or singleton.
 - **Recall requires `sessionIdInToolContext(true)`**: `SessionRecallTools` reads the session id from the tool context; without it, search cannot see the conversation.
 - **Compaction is configured per controller**: `/compact` keeps the last 3 turns, `/recall` keeps the last 2; both trigger after 3 turns (`TurnCountTrigger(3)`).
-- **`requests.http` entries 1–2 (`POST /chat` without a session) are stale** — only `/chat/{sessionId}`, `/compact/{sessionId}`, `/recall/{sessionId}` are mapped.
 - An in-memory repository alternative (`InMemorySessionRepository`) is commented out in `MemoryApplication.java`; the JDBC repository is active.
 - `.github/modernize/` is generated VS Code Java-upgrade/telemetry tooling, not project CI. Leave it alone.
 

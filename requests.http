@@ -5,94 +5,79 @@
 @compactSession = compact-1
 
 ### 1. Chat - send a message
-POST {{host}}/chat
+POST {{host}}/chat/{{chatSession}}
 Content-Type: text/plain
 
 My name is Mike. Reply in one short sentence.
-    
+
 ### 2. Chat - ask a follow-up question
-POST {{host}}/chat
-Content-Type: text/plain
-
-What is my name? Reply in one short sentence.
-
-### 3. Chat - send a message
-POST {{host}}/chat/{{chatSession}}
-Content-Type: text/plain
-
-My name is Mike. Reply in one short sentence.
-
-### 4. Chat - ask a follow-up question
 POST {{host}}/chat/{{chatSession}}
 Content-Type: text/plain
 
 What is my name? Reply in one short sentence.
 
-### 5. Chat - ask a follow-up question
+### 3. Chat - ask a follow-up question
 POST {{host}}/chat/{{otherSession}}
 Content-Type: text/plain
 
 What is my name? Reply in one short sentence.
 
-### 6. Chat - compaction: turn 1
+### 4. Chat - compaction: turn 1
 POST {{host}}/compact/{{compactSession}}
 Content-Type: text/plain
 
 My name is Mike, Reply in one short sentence.
 
-### 7. Chat - compaction: turn 2
+### 5. Chat - compaction: turn 2
 POST {{host}}/compact/{{compactSession}}
 Content-Type: text/plain
 
 I live in Toronto, Reply in one short sentence.
 
-### 8. Chat - compaction: turn 3
+### 6. Chat - compaction: turn 3
 POST {{host}}/compact/{{compactSession}}
 Content-Type: text/plain
 
 I work at Google, Reply in one short sentence.
 
-### 9. Chat - compaction: turn 4
+### 7. Chat - compaction: turn 4
 POST {{host}}/compact/{{compactSession}}
 Content-Type: text/plain
 
 Where I live? Reply in one short sentence.
 
-### 10. Chat - compaction: turn 5
+### 8. Chat - compaction: turn 5
 POST {{host}}/compact/{{compactSession}}
 Content-Type: text/plain
 
 What's my name? Reply in one short sentence.
 
-### 11. Recall - ask a question
+### 9. Recall - ask a question
 POST {{host}}/recall/{{recallSession}}
 Content-Type: text/plain
 
 I booked the hotel hilton for my vacation. Reply in one short sentence.
 
-### 12. Recall - turn 2
+### 10. Recall - turn 2
 POST {{host}}/recall/{{recallSession}}
 Content-Type: text/plain
 
 I take off on Saturday night Reply in one short sentence.
 
-### 13. Recall - turn 3
+### 11. Recall - turn 3
 POST {{host}}/recall/{{recallSession}}
 Content-Type: text/plain
 
 I want to try a nice wiskey. Reply in one short sentence.
 
-### 14. Recall - turn 4
+### 12. Recall - turn 4
 POST {{host}}/recall/{{recallSession}}
 Content-Type: text/plain
 
 Remind me to take my passport and my wallet. Reply in one short sentence.
 
-### 15. Recall - turn 5 using search tool
-POST {{host}}/recall/{{recallSession}}      
+### 13. Recall - turn 5 using search tool
+POST {{host}}/recall/{{recallSession}}
 Content-Type: text/plain
 
 which hotel did I book for my vacation? Reply in one short sentence.
-
-
-
