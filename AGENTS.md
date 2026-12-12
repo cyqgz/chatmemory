@@ -34,8 +34,10 @@ Spring Boot 4 / Spring AI playground for **chat session memory**: persisting con
 ## Layout
 
 - `src/main/java/dev/mike/memory/`
-  - `ChatController` – plain persisted session (`/chat/{sessionId}`)
-  - `CompactionController` – session + turn-based compaction (`/compact/{sessionId}`)
-  - `RecallController` – compaction + system prompt + `SessionRecallTools` (`/recall/{sessionId}`)
+  - `MemoryApplication` – app entry point
+  - `controller/`
+    - `ChatController` – plain persisted session (`/chat/{sessionId}`)
+    - `CompactionController` – session + turn-based compaction (`/compact/{sessionId}`)
+    - `RecallController` – compaction + system prompt + `SessionRecallTools` (`/recall/{sessionId}`)
 - `src/main/resources/application.yaml` – Ollama URL/model and JDBC session schema settings.
 - `compose.yaml` – Postgres (`mydatabase` / `myuser` / `secret`, port 5432).

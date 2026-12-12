@@ -1,4 +1,4 @@
-package dev.mike.memory;
+package dev.mike.memory.controller;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package dev.mike.memory;
+package dev.mike.memory.controller;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.session.SessionService;

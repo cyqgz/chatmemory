@@ -104,9 +104,10 @@ The model must support tool calling for `/recall` to work.
 ```text
 src/main/java/dev/mike/memory/
   MemoryApplication.java       app entry point
-  ChatController.java          /chat/{sessionId}      full history
-  CompactionController.java    /compact/{sessionId}   history + compaction
-  RecallController.java        /recall/{sessionId}    compaction + search tool
+  controller/
+    ChatController.java        /chat/{sessionId}      full history
+    CompactionController.java  /compact/{sessionId}   history + compaction
+    RecallController.java      /recall/{sessionId}    compaction + search tool
 src/main/resources/application.yaml
 compose.yaml                   Postgres service
 requests.http                  sample HTTP requests
