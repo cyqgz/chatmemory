@@ -10,4 +10,13 @@ spring:
       repository:
         jdbc:
           initialize-schema: always
+# If you need different DDL (extra columns, different indexes), add your own script and point the property at it:
+# spring:
+#   ai:
+#     session:
+#       repository:
+#         jdbc:
+#           initialize-schema: always
+#           schema: classpath:db/my-session-schema.sql
+# initialize-schema can be always, embedded (only for embedded DBs), or never if you manage migrations with Flyway/Liquibase instead.
 
