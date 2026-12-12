@@ -31,6 +31,11 @@ Spring Boot 4 / Spring AI playground for **chat session memory**: persisting con
 - An in-memory repository alternative (`InMemorySessionRepository`) is commented out in `MemoryApplication.java`; the JDBC repository is active.
 - `.github/modernize/` is generated VS Code Java-upgrade/telemetry tooling, not project CI. Leave it alone.
 
+## Git workflow
+
+- Commit and push to `origin/main` after finishing changes; permission is pre-approved, no need to ask.
+- Use descriptive commit messages and verify the push landed (`git status --short --branch`).
+
 ## Layout
 
 - `src/main/java/dev/mike/memory/`
