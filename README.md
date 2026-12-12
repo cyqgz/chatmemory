@@ -75,14 +75,14 @@ Each controller builds its own `ChatClient` because advisors are fixed at build 
 - Compaction uses `TurnCountTrigger(3)` plus a `WindowCompactionStrategy` that keeps the most recent N turns and summarizes the rest.
 - `/recall` adds `SessionRecallTools` and enables `sessionIdInToolContext(true)`; the latter passes the session id to the tool so it knows which conversation to search.
 
-Sessions are stored in the Postgres database from `compose.yaml` (`mydatabase` / `myuser` / `secret`) using the JDBC session repository. The schema is created automatically (`spring.ai.session.repository.jdbc.initialize-schema: always`).
+Sessions are stored in the Postgres database from `compose.yaml` (`chatmemory` / `chatuser` / `password`, exposed on host port `5532`) using the JDBC session repository. The schema is created automatically (`spring.ai.session.repository.jdbc.initialize-schema: always`).
 
 ### Verifying the schema
 
 After the app has handled a few prompts, the Spring AI tables are populated. Inspect them with:
 
 ```bash
-docker exec -it memory-postgres-1 psql -U myuser -d mydatabase -c 'select * from ai_session;'
+docker exec -it memory-postgres-1 psql -U chatuser -d chatmemory -c 'select * from ai_session;'
 ```
 
 `ai_session` holds one row per conversation, including the `chat-1`, `chat-2`, `compact-1`, `recall-1`, and `smoke` sessions used above:
