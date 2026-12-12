@@ -77,6 +77,22 @@ Each controller builds its own `ChatClient` because advisors are fixed at build 
 
 Sessions are stored in the Postgres database from `compose.yaml` (`mydatabase` / `myuser` / `secret`) using the JDBC session repository. The schema is created automatically (`spring.ai.session.repository.jdbc.initialize-schema: always`).
 
+### Verifying the schema
+
+After the app has handled a few prompts, the Spring AI tables are populated. Inspect them with:
+
+```bash
+docker exec -it memory-postgres-1 psql -U myuser -d mydatabase -c 'select * from ai_session;'
+```
+
+`ai_session` holds one row per conversation, including the `chat-1`, `chat-2`, `compact-1`, `recall-1`, and `smoke` sessions used above:
+
+<img src="docs/images/ai-session.png" alt="ai_session table with one row per conversation" width="847">
+
+`ai_session_event` stores the individual messages plus `COMPACTION` and `TOOL` events, which is how the model can search history that is no longer sent in the prompt:
+
+<img src="docs/images/ai-session-event.png" alt="ai_session_event table with messages, compaction, and tool events" width="1000">
+
 An in-memory repository alternative is commented out in `MemoryApplication.java` for quick experiments without Postgres.
 
 ## Tests
