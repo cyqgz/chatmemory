@@ -1,6 +1,8 @@
-# memory
+# sessionmemory
 
-A small Spring Boot / Spring AI demo of **conversation memory**: how to persist chat history, keep prompts bounded with compaction, and recover compacted details with a search tool.
+A Spring Boot / Spring AI demo of **session memory**: how to persist chat history in Postgres, keep prompts bounded with compaction, and recover compacted details with a search tool.
+
+The project is built on Spring AI's session memory support (`spring-ai-starter-model-session-jdbc`): the JDBC repository stores sessions and their events, and memory advisors replay, compact, and search that history per request.
 
 Three endpoints use the same persisted-session mechanism but configure memory differently, so you can compare the trade-offs side by side.
 
@@ -75,7 +77,7 @@ Each controller builds its own `ChatClient` because advisors are fixed at build 
 - Compaction uses `TurnCountTrigger(3)` plus a `WindowCompactionStrategy` that keeps the most recent N turns and summarizes the rest.
 - `/recall` adds `SessionRecallTools` and enables `sessionIdInToolContext(true)`; the latter passes the session id to the tool so it knows which conversation to search.
 
-Sessions are stored in the Postgres database from `compose.yaml` (`chatmemory` / `chatuser` / `password`, exposed on host port `5532`) using the JDBC session repository. The schema is created automatically (`spring.ai.session.repository.jdbc.initialize-schema: always`).
+Sessions are stored in the Postgres database from `compose.yaml` (`chatmemory` / `chatuser` / `password`, exposed on host port `5532`) using the JDBC session repository. The database identifiers keep their original `chatmemory`/`chatuser` names; they are independent of the repository name. The schema is created automatically (`spring.ai.session.repository.jdbc.initialize-schema: always`).
 
 ### Verifying the schema
 

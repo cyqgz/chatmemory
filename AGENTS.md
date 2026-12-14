@@ -1,6 +1,8 @@
 # AGENTS.md
 
-Spring Boot 4 / Spring AI playground for **chat session memory**: persisting conversation history in Postgres, compacting old turns, and recalling compacted content via tools. Three sibling controllers expose the variants.
+Spring Boot 4 / Spring AI playground for **Spring AI session memory**: persisting conversation history in Postgres via `spring-ai-starter-model-session-jdbc`, compacting old turns, and recalling compacted content via tools. Three sibling controllers expose the variants.
+
+Repository: `sessionmemory` (GitHub `cyqgz/sessionmemory`).
 
 ## Stack
 
@@ -45,4 +47,4 @@ Spring Boot 4 / Spring AI playground for **chat session memory**: persisting con
     - `CompactionController` – session + turn-based compaction (`/compact/{sessionId}`)
     - `RecallController` – compaction + system prompt + `SessionRecallTools` (`/recall/{sessionId}`)
 - `src/main/resources/application.yaml` – Ollama URL/model and JDBC session schema settings.
-- `compose.yaml` – Postgres (`chatmemory` / `chatuser` / `password`, host port 5532).
+- `compose.yaml` – Postgres (`chatmemory` / `chatuser` / `password`, host port 5532; the database identifiers predate the repo rename).
