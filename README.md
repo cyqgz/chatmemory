@@ -84,7 +84,7 @@ Sessions are stored in the Postgres database from `compose.yaml` (`chatmemory` /
 After the app has handled a few prompts, the Spring AI tables are populated. Inspect them with:
 
 ```bash
-docker exec -it memory-postgres-1 psql -U chatuser -d chatmemory -c 'select * from ai_session;'
+docker compose exec postgres psql -U chatuser -d chatmemory -c 'select * from ai_session;'
 ```
 
 `ai_session` holds one row per conversation, including the `chat-1`, `chat-2`, `compact-1`, `recall-1`, and `smoke` sessions used above:
